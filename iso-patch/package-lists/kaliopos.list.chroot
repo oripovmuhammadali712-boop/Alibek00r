@@ -1,0 +1,59 @@
+# Yadro va jonli tizim
+linux-image-amd64
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+polkitd
+dbus-user-session
+locales
+console-setup
+keyboard-configuration
+
+# Grafika: Xorg + matchbox (bitta dasturni butun ekranda ko'rsatadi; VirtualBox'da ham ishlaydi)
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+xserver-xorg-video-vmware
+xinit
+x11-xserver-utils
+matchbox-window-manager
+xterm
+libgl1-mesa-dri
+mesa-vulkan-drivers
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-dejavu-core
+
+# Tarmoq (Wi-Fi ham)
+network-manager
+wpasupplicant
+wireless-regdb
+iw
+rfkill
+ca-certificates
+
+# Ovoz
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+
+# Qurilma drayverlari (Wi-Fi, videokarta)
+firmware-linux-free
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-amd-graphics
+intel-microcode
+amd64-microcode
+
+# Vazifalar boshqaruvchisi uchun
+pciutils
+usbutils
+procps
