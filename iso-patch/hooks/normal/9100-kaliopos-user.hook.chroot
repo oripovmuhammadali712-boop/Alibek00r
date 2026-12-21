@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+# KaliopOS foydalanuvchisi (parol: live)
+if ! id kaliop >/dev/null 2>&1; then
+  useradd -m -s /bin/bash -c KaliopOS kaliop
+fi
+for g in sudo audio video render input netdev plugdev; do
+  getent group "$g" >/dev/null && usermod -aG "$g" kaliop || true
+done
+echo 'kaliop:live' | chpasswd
+cat > /home/kaliop/.bash_profile <<'BP'
+# KaliopOS: birinchi ekranda (tty1) avtomatik ishga tushadi
+if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  export KALIOPOS_OS=1
+  while true; do
+    startx -- -keeptty >>"$HOME/.kaliopos.log" 2>&1
+    sleep 1
+  done
+fi
+[ -f ~/.bashrc ] && . ~/.bashrc
+BP
+cat > /home/kaliop/.xinitrc <<'XI'
+#!/bin/sh
+# KaliopOS grafik sessiyasi
+xset s off -dpms s noblank 2>/dev/null
+matchbox-window-manager -use_titlebar no -use_cursor yes &
+exec /opt/KaliopOS/kaliopos --os
+XI
+chown kaliop:kaliop /home/kaliop/.bash_profile /home/kaliop/.xinitrc
+chmod +x /home/kaliop/.xinitrc
+# Xorg'ni oddiy foydalanuvchi ishga tushira olsin
+mkdir -p /etc/X11
+printf 'allowed_users=anybody\nneeds_root_rights=auto\n' > /etc/X11/Xwrapper.config
