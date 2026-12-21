@@ -3,7 +3,7 @@ name: KaliopOS yig'ish
 on:
   push:
     branches: [main]
-    paths: ['*.gz', '.github/workflows/**']
+    paths: ['*.gz', '.github/workflows/**', 'iso-patch/**']
   workflow_dispatch:
 
 permissions:
@@ -72,6 +72,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Kodni ochish
         run: tar -xzf kaliopos-src*.gz
+      - name: Yangi tizim sozlamalari
+        run: cp -r iso-patch/. iso/config/ && chmod +x iso/config/hooks/normal/*
       - uses: actions/download-artifact@v4
         with:
           name: deb
